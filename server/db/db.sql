@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS genres (
 CREATE TABLE IF NOT EXISTS media (
     id INTEGER PRIMARY KEY,
     title TEXT NOT NULL UNIQUE,
+    img_url TEXT NOT NULL UNIQUE,
     published_date TEXT NOT NULL,
     media_type TEXT NOT NULL,
     duration_min INTEGER,
@@ -22,22 +23,23 @@ INSERT INTO genres (genre)
 VALUES
     ('Sci-Fi'),
     ('Action'),
-    ('Animation'),
+    ('Animerat'),
     ('Fantasy'),
-    ('Horror'),
+    ('Skräck'),
     ('Drama'),
-    ('Comedy');
+    ('Komedi');
 
-INSERT INTO media (title, published_date, media_type, duration_min)
+INSERT INTO media (title, img_url, published_date, media_type, duration_min, seasons)
 VALUES
-    ('The Matrix',                        '1999-03-31', 'movie', 136),
-    ('Spirited Away',                     '2001-07-20', 'movie', 125),
-    ('Alien',                             '1979-05-25', 'movie', 117),
-    ('A Million Ways to Die in the West', '2014-05-30', 'movie', 116);
+    ('The Matrix',                        'URL 1', '1999-03-31', 'movie', 136, NULL),
+    ('Spirited Away',                     'URL 2', '2001-07-20', 'movie', 125, NULL),
+    ('Alien',                             'URL 3', '1979-05-25', 'movie', 117, NULL),
+    ('A Million Ways to Die in the West', 'URL 4', '2014-05-30', 'movie', 116, NULL),
+    ('Friends',                           'URL 5', '1994-05-06', 'show', NULL, 10);
 
 INSERT INTO media_genres (media_id, genre_id)
 VALUES
     (1, 1), (1, 2),
     (2, 3), (2, 4),
     (3, 1), (3, 5),
-    (4, 7);
+    (4, 7), (5, 7);
