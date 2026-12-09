@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FormInput } from "../components/ui/FormInput";
 
 export function RegisterPage() {
@@ -9,7 +9,9 @@ export function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.SyntheticEvent) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setError("");
 
@@ -23,7 +25,26 @@ export function RegisterPage() {
       return;
     }
 
-    console.log("Registrerar ny användare:", { email, password });
+    try {
+      const response = await fetch("http://localhost:8000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Kunde inte skapa konto.");
+        return;
+      }
+
+      navigate("/login");
+    } catch (err) {
+      setError("Kunde inte nå servern.");
+    }
   };
 
   return (

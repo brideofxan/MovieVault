@@ -1,14 +1,40 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FormInput } from "../components/ui/FormInput";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.SyntheticEvent) => {
+  const navigate = useNavigate(); 
+
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-    console.log("Loggar in med:", { email, password });
+    setError("");
+
+  try {
+      const response = await fetch("http://localhost:8000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Inloggningen misslyckades.");
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      navigate("/");
+    } catch (err) {
+      setError("Kunde inte nå servern. Kontrollera att backend är igång.");
+    }  
   };
 
   return (
@@ -19,6 +45,11 @@ export function LoginPage() {
         onSubmit={handleSubmit}
         className="bg-neutral-900 w-full max-w-md p-8 rounded-lg flex flex-col gap-4"
       >
+        {error && (
+          <p className="bg-red-500/20 border border-red-500 text-red-300 text-xs p-3 rounded text-center">
+            {error}
+          </p>
+        )}
 
         <FormInput
           type="email"
