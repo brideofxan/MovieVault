@@ -49,6 +49,13 @@ export function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex flex-col items-center justify-center p-4">
+      <Link 
+        to="/" 
+        className="mb-4 text-sm text-neutral-400 hover:text-white transition"
+      >
+        &larr; Tillbaka till MovieVault 
+      </Link>
+      
       <h1 className="text-3xl font-bold mb-6">Registrera dig</h1>
 
       <form
@@ -107,9 +114,9 @@ export function RegisterPage() {
 
       <p className="mt-8 text-xs text-neutral-400 text-center max-w-xs">
         Läs mer om hur vi behandlar dina personuppgifter i{" "}
-        <a href="/terms" className="text-white underline hover:text-neutral-300">
+        <Link to="/terms" className="text-white underline hover:text-neutral-300">
           användarvillkor
-        </a>
+        </Link>
       </p>
     </div>
   );
