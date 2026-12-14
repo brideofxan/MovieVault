@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getMedia } from "../controllers/mediaControllers.ts";
+import { getMedia } from "../controllers/mediaControllers.js";
 
 const router = Router();
 
