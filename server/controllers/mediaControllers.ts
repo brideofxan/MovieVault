@@ -14,7 +14,7 @@ interface MediaItem {
 }
 
 export function getMedia(req: Request, res: Response) {
-  const { t: type } = req.query;
+  const { t: type, g: genre } = req.query;
 
   try {
     let media = db
@@ -41,6 +41,18 @@ export function getMedia(req: Request, res: Response) {
 
     if (type) {
       media = media.filter((mediaItem) => mediaItem.mediaType === type);
+    }
+
+    if (genre) {
+      const requestedGenreIds = Array.isArray(genre) ? genre : [genre];
+
+      media = media.filter((mediaItem) => {
+        const itemGenreIds = mediaItem.genreIds.split(",");
+
+        return requestedGenreIds.some((requestedGenre) =>
+          itemGenreIds.includes(String(requestedGenre)),
+        );
+      });
     }
 
     return res.status(200).json(media);
