@@ -7,7 +7,7 @@ interface MediaItem {
   imgUrl: string;
   publishedDate: string;
   mediaType: string;
-  durationMin: number | null;
+  duration: number | null;
   seasons: number | null;
   genres: string;
   genreIds: string;
@@ -26,7 +26,7 @@ export function getMedia(req: Request, res: Response) {
             media.img_url AS imgUrl,
             media.published_date AS publishedDate,
             media.media_type AS mediaType,
-            media.duration_min AS durationMin,
+            media.duration_min AS duration,
             media.seasons,
             GROUP_CONCAT(genres.genre, ',') AS genres,
             GROUP_CONCAT(genres.id, ',') AS genreIds
