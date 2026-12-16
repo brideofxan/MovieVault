@@ -1,30 +1,73 @@
 import { Link } from "react-router";
 import star from "../assets/star.svg";
 import filledStar from "../assets/star-filled.svg";
+import { useEffect, useState } from "react";
+
+interface MediaItem {
+  id: number;
+  title: string;
+  imgUrl: string;
+  publishedDate: string;
+  mediaType: string;
+  duration: number | null;
+  seasons: number | null;
+  genres: string;
+  genreIds: string;
+}
 
 export default function Home() {
+  const [mediaCard, setMediaCard] = useState([] as MediaItem[]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/media")
+      .then((res) => {
+        if (!res.ok) throw new Error("Server fel");
+        return res.json();
+      })
+      .then((data) => setMediaCard(data))
+      .catch(() =>
+        setError("Kunde inte hämta informationen, vänligen försök igen"),
+      );
+  }, []);
+
+  function minutesToHoursAndMinutes(min: number) {
+    const hours = Math.floor(min / 60);
+    const minutes = min % 60;
+    return { hours, minutes };
+  }
+
+  function formatGenres(genres: string) {
+    const [first, second] = genres.split(",");
+
+    return second ? `${first}, ${second.toLowerCase()}` : first;
+  }
+
   return (
     <>
-      <article>
-        <div className="relative">
-          <Link to="#">
-            <img
-              src="https://www.themoviedb.org/t/p/w600_and_h900_face/1fhAJzhzlaHYAPqiKZN5ap7d5PE.jpg"
-              alt=""
-              className="w-full"
-            />
-          </Link>
-          <button type="button" className="absolute right-2 bottom-2">
-            <img src={star} alt="" />
-          </button>
-        </div>
+      {mediaCard.map((media) => (
+        <article key={media.id} className="relative m-4 w-sm">
+          <div className="relative">
+            <img src={media.imgUrl} alt="" className="aspect-2/3 w-full" />
+            <button type="button" className="absolute right-2 bottom-2 z-1">
+              <img src={star} alt="" className="size-8" />
+            </button>
+          </div>
 
-        <Link to="#">
-          <h3>A Million Ways to Die in the West</h3>
-          <p>1t 56m</p>
-          <p>2014 • Komedi</p>
-        </Link>
-      </article>
+          <Link to="#" className="after:absolute after:inset-0">
+            <h3>{media.title}</h3>
+            <p>
+              {media.mediaType === "movie" && media.duration !== null
+                ? `${minutesToHoursAndMinutes(media.duration).hours}t
+                   ${minutesToHoursAndMinutes(media.duration).minutes}m`
+                : `${media.seasons} säsonger`}
+            </p>
+            <p>
+              {media.publishedDate.slice(0, 4)} • {media.genres}
+            </p>
+          </Link>
+        </article>
+      ))}
     </>
   );
 }
