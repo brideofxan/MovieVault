@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { FormInput } from "../components/ui/FormInput";
 
 export function ForgotPasswordPage() {
@@ -13,9 +13,9 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4">
-      <h1 className="text-3xl font-bold mb-6">Glömt ditt lösenord?</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6">Glömt ditt lösenord?</h1>
 
-      <div className="w-full max-w-md bg-neutral-900 p-8 rounded-lg">
+      <div className="w-full max-w-md bg-neutral-900 p-6 sm:p-8 rounded-lg">
         {submitted ? (
           <div className="text-center space-y-6">
             <p className="text-neutral-300 text-sm leading-relaxed">
@@ -44,7 +44,7 @@ export function ForgotPasswordPage() {
             <div className="pt-2 flex justify-center">
               <button
                 type="submit"
-                className="w-full max-w-xs bg-white text-black font-semibold py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
+                className="mt-2 w-full sm:w-auto sm:mx-auto bg-white text-black font-semibold px-14 py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
               >
                 Skicka återställningslänk
               </button>

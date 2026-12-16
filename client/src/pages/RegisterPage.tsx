@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { FormInput } from "../components/ui/FormInput";
 
 export function RegisterPage() {
@@ -26,7 +26,7 @@ export function RegisterPage() {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/register", {
+      const response = await fetch("/api/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -56,11 +56,11 @@ export function RegisterPage() {
         &larr; Tillbaka till MovieVault 
       </Link>
       
-      <h1 className="text-3xl font-bold mb-6">Registrera dig</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6">Registrera dig</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-neutral-900 w-full max-w-md p-8 rounded-lg flex flex-col gap-4"
+        className="bg-neutral-900 w-full max-w-md p-6 sm:p-8 rounded-lg flex flex-col gap-4"
       >
 
         {error && (
@@ -99,7 +99,7 @@ export function RegisterPage() {
 
         <button
           type="submit"
-          className="mt-4 mx-auto bg-white text-black font-semibold px-14 py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
+          className="mt-2 w-full sm:w-auto sm:mx-auto bg-white text-black font-semibold px-14 py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
         >
           Registrera
         </button>
