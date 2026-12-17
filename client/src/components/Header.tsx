@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import headerImage from '../assets/headerImage.png'
 import SearchBar from './SearchBar'
-import HeaderButtons from './HeaderButtons'
+import FavoriteButton from './FavoriteButton'
+import LoginButton from './LoginButton'
 
 const links = [
   { href: '/', label: 'Alla' },
@@ -27,7 +28,21 @@ function Header() {
       <SearchBar />
 
       <div className="relative flex flex-wrap items-center justify-end md:justify-center">
-        <HeaderButtons isOpen={isOpen} setIsOpen={setIsOpen} />
+        <div className="flex items-center gap-2 md:absolute md:right-0">
+          <button
+            type="button"
+            aria-label={isOpen ? 'Stäng meny' : 'Öppna meny'}
+            aria-expanded={isOpen}
+            aria-controls="huvudmeny"
+            className="md:hidden w-10 h-10 text-2xl text-white rounded-lg cursor-pointer hover:bg-gray-800"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? '✕' : '☰'}
+          </button>
+
+          <FavoriteButton />
+          <LoginButton />
+        </div>
 
         <nav
           id="huvudmeny"
