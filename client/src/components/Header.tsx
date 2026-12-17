@@ -2,6 +2,7 @@ import { useState } from 'react'
 import star from '../assets/star.svg'
 import logIn from '../assets/logIn.svg'
 import headerImage from '../assets/headerImage.png'
+import SearchBar from './SearchBar'
 
 const links = [
   { href: '/', label: 'Alla' },
@@ -24,13 +25,7 @@ function Header() {
         MovieVault
       </h1>
 
-      <div className="relative self-center w-full max-w-xl">
-        <input
-          type="text"
-          placeholder="Sök Ruta..."
-          className="w-full bg-gray-800 text-white placeholder:text-gray-500 rounded-lg border border-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
-        />
-      </div>
+       <SearchBar />
 
       <div className="relative flex flex-wrap items-center justify-end md:justify-center">
         <div className="flex items-center gap-2 md:absolute md:right-0">
