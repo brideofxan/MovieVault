@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import star from '../assets/star.svg'
-import logIn from '../assets/logIn.svg'
 import headerImage from '../assets/headerImage.png'
 import SearchBar from './SearchBar'
+import HeaderButtons from './HeaderButtons'
 
 const links = [
   { href: '/', label: 'Alla' },
@@ -25,41 +24,10 @@ function Header() {
         MovieVault
       </h1>
 
-       <SearchBar />
+      <SearchBar />
 
       <div className="relative flex flex-wrap items-center justify-end md:justify-center">
-        <div className="flex items-center gap-2 md:absolute md:right-0">
-          <button
-            type="button"
-            aria-label={isOpen ? 'Stäng meny' : 'Öppna meny'}
-            aria-expanded={isOpen}
-            aria-controls="huvudmeny"
-            className="md:hidden w-10 h-10 text-2xl text-white rounded-lg cursor-pointer hover:bg-gray-800"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? '✕' : '☰'}
-          </button>
-
-          <button
-            type="button"
-            title="Favoriter"
-            aria-label="Favoriter"
-            className="p-2 rounded-lg cursor-pointer hover:bg-gray-800"
-            onClick={() => console.log('klick!')}
-          >
-            <img src={star} alt="" className="w-6 h-6" />
-          </button>
-
-          <button
-            type="button"
-            title="Logga in"
-            aria-label="Logga in"
-            className="p-2 rounded-lg cursor-pointer hover:bg-gray-800"
-            onClick={() => console.log('Logga in!')}
-          >
-            <img src={logIn} alt="" className="w-6 h-6" />
-          </button>
-        </div>
+        <HeaderButtons isOpen={isOpen} setIsOpen={setIsOpen} />
 
         <nav
           id="huvudmeny"
