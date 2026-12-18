@@ -3,15 +3,7 @@ import headerImage from '../assets/headerImage.png'
 import SearchBar from './SearchBar'
 import FavoriteButton from './FavoriteButton'
 import LoginButton from './LoginButton'
-
-const links = [
-  { href: '/', label: 'Alla' },
-  { href: '/films', label: 'Filmer' },
-  { href: '/series', label: 'Serier' },
-  { href: '/kids', label: 'Barn' },
-  { href: '/news', label: 'Nytt' },
-  { href: '/coming-soon', label: 'Kommer Snart' },
-]
+import { getLinks } from './data/links'
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -49,7 +41,7 @@ function Header() {
           className={`${isOpen ? 'block' : 'hidden'} w-full md:block md:w-auto text-white`}
         >
           <ul className="flex flex-col gap-2 mt-3 rounded-lg bg-gray-900 p-4 md:flex-row md:gap-2 md:mt-0 md:bg-transparent md:p-0">
-            {links.map((link) => (
+            {getLinks().map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
