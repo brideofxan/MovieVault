@@ -1,12 +1,13 @@
-import React from 'react'
-import './index.css'
-import Header from './components/Header'
+import { BrowserRouter } from 'react-router'
+import Header from './components/Header/Header'
 
 function App() {
 
   return (
     <>
+    <BrowserRouter>
       <Header />
+    </BrowserRouter>
     </>
   )
 }

@@ -1,4 +1,4 @@
-import logIn from '../assets/logIn.svg'
+import logIn from '../../assets/logIn.svg'
 
 function LoginButton() {
   return (

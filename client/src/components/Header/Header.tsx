@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import headerImage from '../assets/headerImage.png'
+import headerImage from '../../assets/headerImage.png'
 import SearchBar from './SearchBar'
 import FavoriteButton from './FavoriteButton'
 import LoginButton from './LoginButton'
