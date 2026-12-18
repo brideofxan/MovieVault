@@ -4,6 +4,7 @@ import SearchBar from './SearchBar'
 import FavoriteButton from './FavoriteButton'
 import LoginButton from './LoginButton'
 import NavMenu from './NavMenu'
+import MenuButton from './MenuButton'
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -21,17 +22,7 @@ function Header() {
 
       <div className="relative flex flex-wrap items-center justify-end md:justify-center">
         <div className="flex items-center gap-2 md:absolute md:right-0">
-          <button
-            type="button"
-            aria-label={isOpen ? 'Stäng meny' : 'Öppna meny'}
-            aria-expanded={isOpen}
-            aria-controls="huvudmeny"
-            className="md:hidden w-10 h-10 text-2xl text-white rounded-lg cursor-pointer hover:bg-gray-800"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? '✕' : '☰'}
-          </button>
-
+          <MenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
           <FavoriteButton />
           <LoginButton />
         </div>
