@@ -3,7 +3,7 @@ import headerImage from '../assets/headerImage.png'
 import SearchBar from './SearchBar'
 import FavoriteButton from './FavoriteButton'
 import LoginButton from './LoginButton'
-import { getLinks } from './data/links'
+import { getLinks } from '../data/links'
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false)
