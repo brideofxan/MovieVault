@@ -2,14 +2,9 @@ import { Link } from "react-router";
 import star from "../assets/star.svg";
 import filledStar from "../assets/star-filled.svg";
 import { formatGenres } from "../util/formatGenres";
+import { minutesToHoursAndMinutes } from "../util/formatDuration";
 
 export default function MediaCard({ media }) {
-  function minutesToHoursAndMinutes(min: number) {
-    const hours = Math.floor(min / 60);
-    const minutes = min % 60;
-    return { hours, minutes };
-  }
-
   return (
     <article className="relative w-sm">
       <Link to="#" aria-label={media.title} className="absolute inset-0 z-1" />
@@ -32,7 +27,7 @@ export default function MediaCard({ media }) {
         <p className="self-start justify-self-end rounded-md border-2 border-neutral-700 p-2">
           {media.mediaType === "movie" && media.duration !== null
             ? `${minutesToHoursAndMinutes(media.duration).hours}t
-                   ${minutesToHoursAndMinutes(media.duration).minutes}m`
+               ${minutesToHoursAndMinutes(media.duration).minutes}m`
             : `${media.seasons} säsonger`}
         </p>
         <p className="col-span-2 hidden justify-self-start rounded-md border-2 border-neutral-700 p-2 sm:block">
