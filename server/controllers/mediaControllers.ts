@@ -15,10 +15,25 @@ interface MediaItem {
 
 export function getMedia(req: Request, res: Response) {
   const { t: type, g: genre } = req.query;
+  const genres = Array.isArray(genre) ? genre : [genre];
+
+  if (type !== undefined && typeof type !== "string") {
+    return res.status(400).json({ error: "Ogiltig mediatyp." });
+  }
+
+  if (genre !== undefined) {
+    if (genres.length > 2) {
+      return res.status(400).json({ error: "Max 2 genrer." });
+    }
+
+    if (genres.some((id) => isNaN(Number(id)))) {
+      return res.status(400).json({ error: "Ogiltig genre." });
+    }
+  }
 
   try {
     let media = db
-      .prepare(
+      .prepare<[], MediaItem>(
         `
         SELECT
             media.id,
@@ -37,21 +52,19 @@ export function getMedia(req: Request, res: Response) {
             ON genres.id = media_genres.genre_id
         GROUP BY media.id;`,
       )
-      .all() as MediaItem[];
+      .all();
 
     if (type) {
       media = media.filter((mediaItem) => mediaItem.mediaType === type);
     }
 
     if (genre) {
-      const requestedGenreIds = Array.isArray(genre) ? genre : [genre];
+      const requestedGenreIds = genres.map(Number);
 
       media = media.filter((mediaItem) => {
-        const itemGenreIds = mediaItem.genreIds.split(",");
+        const itemGenreIds = mediaItem.genreIds.split(",").map(Number);
 
-        return requestedGenreIds.some((requestedGenre) =>
-          itemGenreIds.includes(String(requestedGenre)),
-        );
+        return requestedGenreIds.some((id) => itemGenreIds.includes(id));
       });
     }
 
