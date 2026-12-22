@@ -9,10 +9,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Om man går till startsidan "/" skickas man till "/login" så länge */}
-        {/* <Route path="/" element={<Navigate to="/login" />} /> */}
         <Route path="/" element={<Home />} />
-
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/terms" element={<TermsPage />} />
