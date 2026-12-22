@@ -36,7 +36,7 @@ export function useMedia({ type, genres }: FetchMediaOptions = {}) {
         setCards(data);
       } catch (err) {
         console.error(err);
-        setError("Kunde inte hämta media, vänligen starta om sidan");
+        // setError("Kunde inte hämta media, vänligen starta om sidan");
       }
     }
 
