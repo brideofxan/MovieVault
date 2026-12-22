@@ -1,12 +1,12 @@
 import { Link } from "react-router";
+import type { MediaItem } from "../types/media";
 import star from "../assets/star.svg";
-import filledStar from "../assets/star-filled.svg";
 import { formatGenres } from "../util/formatGenres";
 import { minutesToHoursAndMinutes } from "../util/formatDuration";
 
-export default function MediaCard({ media }) {
+export default function MediaCard({ media }: { media: MediaItem }) {
   return (
-    <article className="relative w-sm">
+    <article className="relative">
       <Link to="#" aria-label={media.title} className="absolute inset-0 z-1" />
 
       <div className="relative">
@@ -20,7 +20,7 @@ export default function MediaCard({ media }) {
         </button>
       </div>
 
-      <div className="mt-3 mb-5 grid grid-cols-2 gap-3 text-lg font-semibold sm:text-base">
+      <div className="mt-3 mb-5 grid grid-cols-[1fr_auto] gap-3 text-lg font-semibold sm:text-base">
         <h3 className="justify-self-start rounded-md border-2 border-neutral-700 p-2">
           {media.title}
         </h3>
