@@ -1,7 +1,7 @@
 import { type Request, type Response } from "express";
 import bcrypt from "bcrypt";
 import validator from "validator";
-import db from "../db/database.ts";
+import db from "../db/db.js";
 
 export const register = async (req: Request, res: Response) => {
   const { email, password } = req.body;
