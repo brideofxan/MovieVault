@@ -1,14 +1,17 @@
 import express from "express";
-import userRoutes from "./routes/userRoutes.ts";
+import morgan from "morgan";
+import mediaRoutes from "./routes/mediaRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 const app = express();
-const port: number = 8000;
+const port = 8000;
 
 app.use(express.json());
+app.use(morgan(":method :url :status :response-time ms - :date"));
+
+app.use("/api/media", mediaRoutes);
 app.use("/api", userRoutes);
 
-
-
 app.listen(port, () => {
-  console.log(`Servern springer iväg! ${port}`);
+  console.log(`Servern körs på port ${port}`);
 });
