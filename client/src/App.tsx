@@ -4,12 +4,10 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { TermsPage } from "./pages/TermsPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import Home from "./pages/Home";
-import Header from "./components/Header/Header";
 
 function App() {
   return (
     <BrowserRouter>
-      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<LoginPage />} />

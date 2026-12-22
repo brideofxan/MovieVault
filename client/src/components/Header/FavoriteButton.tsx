@@ -1,4 +1,4 @@
-import star from '../../assets/star.svg'
+import star from '../../assets/star-filled.svg'
 
 function FavoriteButton() {
   return (
