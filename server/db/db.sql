@@ -45,11 +45,31 @@ VALUES
         '2014-05-30', 'movie', 116, NULL),
     ('Friends',
         'https://www.themoviedb.org/t/p/w600_and_h900_face/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg',
-        '1994-05-06', 'show', NULL, 10);
+        '1994-05-06', 'show', NULL, 10),
+    ('Inception',
+        'https://www.themoviedb.org/t/p/w600_and_h900_face/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg',
+        '2010-07-16', 'movie', 148, NULL),
+    ('Shrek',
+        'https://www.themoviedb.org/t/p/w600_and_h900_face/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg',
+        '2001-05-18', 'movie', 90, NULL),
+    ('Stranger Things',
+        'https://www.themoviedb.org/t/p/w600_and_h900_face/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg',
+        '2016-07-15', 'show', NULL, 5),
+    ('Brooklyn Nine Nine',
+        'https://www.themoviedb.org/t/p/w600_and_h900_face/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg',
+        '2103-09-17', 'show', NULL, 8),
+    ('The Office',
+        'https://www.themoviedb.org/t/p/w600_and_h900_face/dg9e5fPRRId8PoBE0F6jl5y85Eu.jpg',
+        '2005-03-24', 'show', NULL, 9);
 
 INSERT INTO media_genres (media_id, genre_id)
 VALUES
     (1, 1), (1, 2),
     (2, 3), (2, 4),
     (3, 1), (3, 5),
-    (4, 7), (5, 7);
+    (4, 7), (5, 7),
+    (6, 1), (6, 2),
+    (7, 3), (7, 7),
+    (8, 1), (8, 5),
+    (9, 4), (2, 7),
+    (10, 7);
