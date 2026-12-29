@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { FormInput } from "../components/ui/FormInput";
+import Button from "../components/ui/Button";
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -12,26 +13,31 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-6">Glömt ditt lösenord?</h1>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-black px-4 text-white">
+      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">
+        Glömt ditt lösenord?
+      </h1>
 
-      <div className="w-full max-w-md bg-neutral-900 p-6 sm:p-8 rounded-lg">
+      <div className="w-full max-w-md rounded-lg bg-neutral-900 p-6 sm:p-8">
         {submitted ? (
-          <div className="text-center space-y-6">
-            <p className="text-neutral-300 text-sm leading-relaxed">
-              Om det finns ett konto registrerat på <span className="text-white font-semibold">{email}</span> har vi nu skickat en återställningslänk.
+          <div className="space-y-6 text-center">
+            <p className="text-sm leading-relaxed text-neutral-300">
+              Om det finns ett konto registrerat på{" "}
+              <span className="font-semibold text-white">{email}</span> har vi
+              nu skickat en återställningslänk.
             </p>
             <Link
               to="/login"
-              className="inline-block bg-white text-black font-semibold px-6 py-2.5 rounded-full hover:bg-neutral-200 transition"
+              className="inline-block rounded-full bg-white px-6 py-2.5 font-semibold text-black transition hover:bg-neutral-200"
             >
               Tillbaka till inloggning
             </Link>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <p className="text-neutral-400 text-sm mb-4">
-              Ange din e-postadress så skickar vi instruktioner för hur du återställer ditt lösenord.
+            <p className="mb-4 text-sm text-neutral-400">
+              Ange din e-postadress så skickar vi instruktioner för hur du
+              återställer ditt lösenord.
             </p>
 
             <FormInput
@@ -41,16 +47,18 @@ export function ForgotPasswordPage() {
               onChange={setEmail}
             />
 
-            <div className="pt-2 flex justify-center">
-              <button
+            <div className="flex justify-center pt-2">
+              <Button
                 type="submit"
-                className="mt-2 w-full sm:w-auto sm:mx-auto bg-white text-black font-semibold px-14 py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
+                variant="primary"
+                size="lg"
+                className="mt-2 w-full sm:mx-auto sm:w-auto"
               >
                 Skicka återställningslänk
-              </button>
+              </Button>
             </div>
 
-            <div className="text-center pt-2">
+            <div className="pt-2 text-center">
               <Link
                 to="/login"
                 className="text-sm text-neutral-400 underline hover:text-white"

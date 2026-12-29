@@ -4,6 +4,7 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { TermsPage } from "./pages/TermsPage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 import Home from "./pages/Home";
+import Movies from "./pages/Movies";
 
 function App() {
   return (
@@ -14,9 +15,11 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/movies" element={<Movies />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
+

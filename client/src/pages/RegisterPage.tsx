@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { FormInput } from "../components/ui/FormInput";
+import Button from "../components/ui/Button";
 
 export function RegisterPage() {
   const [email, setEmail] = useState("");
@@ -48,23 +49,22 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white flex flex-col items-center justify-center p-4">
-      <Link 
-        to="/" 
-        className="mb-4 text-sm text-neutral-400 hover:text-white transition"
+    <div className="flex min-h-screen flex-col items-center justify-center bg-neutral-950 p-4 text-white">
+      <Link
+        to="/"
+        className="mb-4 text-sm text-neutral-400 transition hover:text-white"
       >
-        &larr; Tillbaka till MovieVault 
+        &larr; Tillbaka till MovieVault
       </Link>
-      
-      <h1 className="text-2xl sm:text-3xl font-bold mb-6">Registrera dig</h1>
+
+      <h1 className="mb-6 text-2xl font-bold sm:text-3xl">Registrera dig</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-neutral-900 w-full max-w-md p-6 sm:p-8 rounded-lg flex flex-col gap-4"
+        className="flex w-full max-w-md flex-col gap-4 rounded-lg bg-neutral-900 p-6 sm:p-8"
       >
-
         {error && (
-          <p className="bg-red-500/20 border border-red-500 text-red-300 text-xs p-3 rounded text-center">
+          <p className="rounded border border-red-500 bg-red-500/20 p-3 text-center text-xs text-red-300">
             {error}
           </p>
         )}
@@ -97,28 +97,35 @@ export function RegisterPage() {
           onChange={setConfirmPassword}
         />
 
-        <button
+        <Button
           type="submit"
-          className="mt-2 w-full sm:w-auto sm:mx-auto bg-white text-black font-semibold px-14 py-3 rounded-full hover:bg-neutral-200 transition cursor-pointer"
+          variant="primary"
+          size="lg"
+          className="mt-2 w-full sm:mx-auto sm:w-auto"
         >
           Registrera
-        </button>
+        </Button>
       </form>
 
       <p className="mt-6 text-sm text-neutral-300">
         Har du redan ett konto?{" "}
-        <Link to="/login" className="text-green-500 font-semibold hover:underline">
+        <Link
+          to="/login"
+          className="font-semibold text-green-500 hover:underline"
+        >
           Logga in HÄR
         </Link>
       </p>
 
-      <p className="mt-8 text-xs text-neutral-400 text-center max-w-xs">
+      <p className="mt-8 max-w-xs text-center text-xs text-neutral-400">
         Läs mer om hur vi behandlar dina personuppgifter i{" "}
-        <Link to="/terms" className="text-white underline hover:text-neutral-300">
+        <Link
+          to="/terms"
+          className="text-white underline hover:text-neutral-300"
+        >
           användarvillkor
         </Link>
       </p>
     </div>
   );
 }
-
