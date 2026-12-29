@@ -1,14 +1,15 @@
 function getLinks() {
-  return links
+  return links;
 }
 
 const links = [
-  { href: '/', label: 'Alla' },
-  { href: '/movie', label: 'Film' },
-  { href: '/show', label: 'Serie' },
-  { href: '/kid', label: 'Barn' },
-  { href: '/news', label: 'Nytt' },
-  { href: '/coming-soon', label: 'Kommer Snart' },
-]
+  // { href: '/', label: 'Alla' },
+  { href: "/movies", label: "Filmer" },
+  { href: "/shows", label: "Serier" },
+  { href: "/kid", label: "Barn" },
+  { href: "/news", label: "Nytt" },
+  { href: "/coming-soon", label: "Kommer Snart" },
+];
 
-export { getLinks }
+export { getLinks };
+
