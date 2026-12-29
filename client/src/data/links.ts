@@ -2,8 +2,9 @@ function getLinks() {
   return links;
 }
 
+// TODO: Ändra placeholder länk till riktig länk, vi har inte bestämt vad sidan ska heta ännu
 const links = [
-  // { href: '/', label: 'Alla' },
+  { href: "/all", label: "Alla" },
   { href: "/movies", label: "Filmer" },
   { href: "/shows", label: "Serier" },
   { href: "/kid", label: "Barn" },
@@ -12,4 +13,3 @@ const links = [
 ];
 
 export { getLinks };
-
